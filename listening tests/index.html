@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="./materials/favicon.jpg" type="image/png">
-<title>IELTS on Computer — Reading</title>
+<title>IELTS on Computer — Listening</title>
 <style>
-:root{--fs:15px;--bg:#fff;--fg:#111;--line:#d4d4d4;--bar:#f0f0ee;--red:#b3122a;--green:#1a8a3a}
+:root{color-scheme:light;--fs:15px;--bg:#fff;--fg:#111;--line:#d4d4d4;--bar:#f0f0ee;--red:#b3122a;--green:#1a8a3a}
 body.bw{--bg:#000;--fg:#fff;--line:#777;--bar:#222}
 body.yb{--bg:#000;--fg:#ff0;--line:#aa0;--bar:#222}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:var(--fs)/1.5 Arial,Helvetica,sans-serif;user-select:none;-webkit-user-select:none}
-input{user-select:text;-webkit-user-select:text}
+input,textarea{user-select:text;-webkit-user-select:text}
 .screen{display:none;height:100%}
 .screen.on{display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -32,29 +33,41 @@ body.bw .btn,body.yb .btn{background:var(--fg);color:var(--bg)}
 .big{font-size:2.6em;font-weight:700;line-height:1.1}.big small{font-size:.4em;font-weight:400}
 .idbox{font-size:3em;font-weight:700;letter-spacing:4px;text-align:center;border:2px solid var(--red);border-radius:6px;padding:14px;margin:16px 0}
 .msg{color:#c00;min-height:22px;margin:8px 0;font-size:.9em}
-#hd{display:flex;align-items:center;gap:16px;padding:8px 18px;border-bottom:1px solid var(--line);min-height:50px}
+#hd{display:flex;align-items:center;gap:16px;padding:8px 18px;padding-top:max(8px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);min-height:50px}
 #hd.red{background:#e7b0b8;color:#000}
 #hd .logo{font-size:1.3em}
 #cid{font-weight:700;font-size:.8em}
 #rem{font-size:.75em}
 .sp{flex:1}
-.ib{border:0;background:none;font-size:1.4em;padding:4px 8px}
-#body{user-select:text;-webkit-user-select:text;flex:1;overflow:auto;padding:16px 24px 90px;overflow-anchor:none}
+.hb{border:1px solid var(--line);background:none;border-radius:3px;padding:.35rem .7rem;font-size:.85em}
+#body{user-select:text;-webkit-user-select:text;flex:1;overflow:auto;padding:16px 24px 100px;overflow-anchor:none}
+#ban{display:none;background:#fff3cd;color:#000;border:1px solid #e0c36a;padding:8px 12px;margin-bottom:12px;font-weight:700}
 .pbar{background:var(--bar);border:1px solid var(--line);padding:10px 14px;margin-bottom:14px}
 .pbar b{display:block}
 #body h3.c{text-align:center}
-.sub{text-align:center;margin:-6px 0 14px}
 .q{display:inline-flex;align-items:center;gap:6px;margin:3px 4px}
 .q b{min-width:1.4em}
-.q input:not([type=radio]):not([type=checkbox]){width:120px;height:26px;padding:0 6px;text-align:center;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);font:inherit;user-select:text}
+.q input:not([type=radio]){width:130px;height:26px;padding:0 6px;text-align:center;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);font:inherit;user-select:text}
 .q input::placeholder{font-weight:700;color:var(--fg);opacity:1}
 .q input:focus{outline:2px solid #2563eb}
-.q.cur input:not([type=radio]):not([type=checkbox]){border-color:#2563eb}
-.bm{position:absolute;right:14px;border:0;background:none;color:#999;padding:0;cursor:pointer;opacity:0}
-.q:hover .bm,.q:focus-within .bm,.bm.on{opacity:1}
+.q.cur input:not([type=radio]){border-color:#2563eb}
+.q.fl input:not([type=radio]){border-color:var(--red)}
+.q.mc{display:block;margin:14px 0}
+.mc label{display:block;margin:5px 0 5px 1.8em;cursor:pointer}
+.pg{position:relative;padding-right:56px}
+.bm{position:absolute;right:10px;top:0;border:0;background:none;color:#888;padding:2px;cursor:pointer;opacity:0}
+.bm.hv,.bm:hover,.bm.on{opacity:1}
 .bm svg{display:block}.bm path{fill:none;stroke:currentColor;stroke-width:1.6}.bm.on path{fill:currentColor}
 .bm.on{color:var(--red)}
-#nav{position:fixed;left:0;right:0;bottom:44px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:6px 18px;font-size:.8em;overflow-x:auto}
+.tb{border-collapse:collapse;width:100%;margin:10px 0}
+.tb td,.tb th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tb.bad,.tb tr.bad td{background:rgba(179,18,42,.08)}
+.gt{width:auto;min-width:420px}.gt th,.gt td{text-align:center;padding:6px 8px}.gt td:first-child{text-align:left}
+.gt tr.q{display:table-row;margin:0}
+.bk{border:1px solid var(--line);border-radius:4px;padding:10px 16px;max-width:760px}
+.bk p{margin:12px 0 2px}.bk ul{margin:2px 0 8px;padding-left:24px}.bk li{margin:8px 0}
+.ob{border:1px solid var(--line);padding:10px 16px;max-width:520px;margin:10px 0}.ob p{margin:3px 0}.ob .t{text-align:center;font-weight:700}
+#nav{position:fixed;left:0;right:0;bottom:44px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:.8em;overflow-x:auto}
 .pt{border:0;background:none;padding:4px 6px;white-space:nowrap}
 .pt small{color:#888;margin-left:4px}
 .pt.on{font-weight:700;cursor:default}
@@ -65,116 +78,76 @@ body.bw .btn,body.yb .btn{background:var(--fg);color:var(--bg)}
 .ar{margin-left:auto;display:flex;gap:6px}
 .ar button{width:42px;height:34px;border:0;background:#000;color:#fff;font-size:1.1em;border-radius:2px}
 .ar button[disabled]{background:#ccc}
-#ft{position:fixed;left:0;right:0;bottom:0;height:44px;background:var(--bar);display:flex;align-items:center;gap:18px;padding:0 24px;font-size:.85em}
-#ft b{color:#555;font-weight:400}
+#ft{position:fixed;left:0;right:0;bottom:0;height:44px;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar);display:flex;align-items:center;gap:18px;padding-left:24px;padding-right:24px;font-size:.85em}
+#ft b{color:#888;font-weight:400}
 #clock{font-weight:700;font-size:1.2em}
-.q.mc{display:block;margin:14px 0}
-.mc label{display:block;margin:5px 0 5px 1.8em;cursor:pointer}
-.q select{padding:.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit}
-.q.dr{display:flex;align-items:center;margin:10px 0}
-.q.dr select{margin-left:8px}
-.q.fl input:not([type=radio]),.q.fl .slot{border-color:var(--red)}
-#body>div,.split>div{position:relative}
-#body>div{padding-right:40px}.split>div{padding-right:44px}
-#body>div::after,.split>div::after{content:"";display:block;clear:both}
-.split{display:grid;grid-template-columns:var(--lw,1fr) 14px var(--rw,1fr);height:calc(100vh - 250px)}
-.split>div{overflow:auto;border:1px solid var(--line);padding:6px 16px}
-.split>.dv{padding:0;border:0;overflow:visible;cursor:col-resize;touch-action:none;background:linear-gradient(var(--line),var(--line)) center/2px 100% no-repeat}
-.dv button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;padding:0;border:1px solid var(--fg);background:var(--bg);border-radius:3px;cursor:col-resize;line-height:1;font-size:14px}
-mark.hl{background:#ff0;color:#000}mark.nt{background:#8ec5ff;color:#000}
-#pop{position:fixed;display:none;transform:translate(-50%,-100%);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px;z-index:70;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-#pop button{border:0;background:none;padding:6px 10px}#pop button:hover{background:var(--bar)}
-#notes{position:fixed;right:0;top:52px;bottom:90px;width:280px;background:var(--bar);border-left:1px solid var(--line);padding:10px;overflow:auto;display:none;z-index:40}
-#notes.on{display:block}
-.ni{background:#bcd8f5;color:#000;padding:8px;margin:8px 0;border-radius:3px}
-.ni textarea{width:100%;height:60px;margin:6px 0;user-select:text}
-.ni a{color:#036;cursor:pointer;font-size:.85em}
-.tb{border-collapse:collapse;width:100%;margin:10px 0}
-.tb td,.tb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.tb tr.bad td{background:rgba(179,18,42,.08)}
-.bank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.tok{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:3px 9px;display:flex;align-items:center;cursor:grab;user-select:none;-webkit-user-select:none}
-.gr{cursor:grab;color:#888;margin-right:7px;user-select:none}
-.slot{display:inline-block;width:200px;height:26px;line-height:22px;padding:0 8px;border:1px dashed #aaa;border-radius:3px;text-align:center;font-weight:700;margin:0 6px;cursor:pointer;background:var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
-.slot.f{font-weight:400;border-style:solid;border-color:#777}
-.slot:focus,.q.cur .slot{border-color:#2563eb;border-style:dashed;outline:0}
-.slot[data-bank="rs"]{width:170px}
-.bk{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
-.bk.wl.ctr{display:block;margin:12px auto;text-align:center;width:fit-content;max-width:100%}
-.bk.wl.ctr .bank{justify-content:center;margin:6px 0 0}
-.bk .bank[data-bank="sum"]{display:grid;grid-template-columns:repeat(3,auto);gap:6px 8px;width:fit-content;margin:6px 0 0}
-.bk .tok[style*="hidden"]{display:none}
-.bk.wl.ctr .bank[data-bank="rs"]{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:4px;text-align:left}
-.tok.used{opacity:.55;color:#888;pointer-events:none}.tok.used .tx{text-decoration:line-through}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50}
 .ov.on{display:grid}
-.box{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;width:min(520px,92vw);padding:20px;max-height:85vh;overflow:auto}
-.box ul{list-style:none;margin:10px 0;padding:0;border:1px solid var(--line);border-radius:4px}
-.box li{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between}
-.box li:last-child{border:0}
-.box li:hover{background:var(--bar)}
+.box{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;width:min(520px,92vw);padding:20px}
 #warn{position:fixed;top:0;left:0;right:0;z-index:99;display:none;align-items:center;justify-content:center;gap:14px;background:#c00;color:#fff;padding:10px 16px;font-weight:700}
 #warn.on{display:flex}
 #warn button{background:#fff;color:#c00;border:0;border-radius:3px;padding:.4rem .9rem;font-weight:700}
-#xo input{-webkit-text-security:disc;padding:.55rem;width:130px;text-align:center;font-weight:700;letter-spacing:3px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg)}
 #toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:8px 16px;border-radius:4px;display:none;z-index:60}
 #off{position:fixed;top:0;left:0;right:0;background:#c00;color:#fff;text-align:center;padding:6px;z-index:120;display:none;font-weight:700}
+/* highlight + notes + options */
+mark.hl{background:#fff176;color:#000}
+mark.nt{background:#a8d4ff;color:#000;border-bottom:2px solid #2563eb}
+#pop{position:fixed;display:none;z-index:70;transform:translate(-50%,-100%);background:#222;border-radius:4px;padding:4px;white-space:nowrap}
+#pop button{background:none;border:0;color:#fff;padding:5px 10px;font-size:.85em}
+#pop button:hover{background:#444}
+#notes{position:fixed;top:60px;right:0;bottom:90px;width:min(300px,86vw);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-right:0;border-radius:6px 0 0 6px;padding:12px;overflow:auto;z-index:65;display:none;box-shadow:-2px 2px 10px rgba(0,0,0,.2)}
+#notes.on{display:block}
+#notes .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ni{border-top:1px solid var(--line);padding:8px 0}
+.ni i{display:block;font-size:.8em;color:#888;margin-bottom:4px}
+.ni textarea{width:100%;min-height:64px;padding:6px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
+.ni a{font-size:.8em;color:var(--red);cursor:pointer}
+#optc ul{list-style:none;margin:0 0 14px;padding:0}
+#optc li{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+#optc li:hover{background:var(--bar)}
 </style>
 </head>
 <body>
 
-<section id="s-login" class="screen on">
-  <div class="center">
-    <div class="logo">IELTS <span style="font-size:.5em;color:#555;font-weight:400">on Computer · Reading</span></div>
-    <label class="field">Full name<input id="fn" name="candidate-full-name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="100" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></label>
-    <div id="lm" class="msg"></div>
-    <button id="go" class="btn" disabled>Continue</button>
-    <div id="lk" style="margin-top:18px"></div>
-  </div>
-</section>
+<section id="s-login" class="screen on"><div class="center">
+  <div class="logo">IELTS <span style="font-size:.5em;color:#888;font-weight:400">on Computer · Listening</span></div>
+  <label class="field">Full name<input id="fn" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" maxlength="100" data-lpignore="true" data-1p-ignore="true"></label>
+  <div id="lm" class="msg"></div>
+  <button id="go" class="btn" disabled>Continue</button>
+</div></section>
 
-<section id="s-ready" class="screen">
-  <div class="center" style="text-align:center">
-    <div class="logo">IELTS</div>
-    <h2 style="font-weight:400">Your candidate ID</h2>
-    <div class="idbox" id="rid"></div>
-    <p><b id="rname"></b></p>
-    <p>Reading · 40 questions · 60 minutes<br>Write down your ID. The test opens in full screen when you start.</p>
-    <button id="st" class="btn">Start Reading</button>
-  </div>
-</section>
+<section id="s-ready" class="screen"><div class="center" style="text-align:center">
+  <div class="logo">IELTS</div>
+  <h2 style="font-weight:400">Your candidate ID</h2>
+  <div class="idbox" id="rid"></div>
+  <p><b id="rname"></b></p>
+  <p>Listening · 40 questions<br><b id="tt">Total time: calculating…</b><br>The audio plays once and cannot be paused. You get 2 minutes after the audio ends to check your answers.<br>Put on your headphones. The test opens in full screen when you start.</p>
+  <button id="st" class="btn">Start Listening</button>
+</div></section>
 
 <section id="s-test" class="screen">
-  <div id="hd">
-    <span class="logo">IELTS</span>
-    <div><div id="cid"></div><div id="rem"></div></div>
-    <span class="sp"></span>
-    <button class="ib" id="noteBtn" title="Notes">✎</button><button class="ib" id="optBtn" title="Options">☰</button>
-  </div>
+  <div id="hd"><span class="logo">IELTS</span><div><div id="cid"></div><div id="rem"></div></div><span class="sp"></span>
+    <button class="hb" id="noteBtn">🗨 Notes</button><button class="hb" id="optBtn">☰ Options</button></div>
   <div id="body"></div>
   <div id="nav"></div>
-  <div id="ft"><b>Inspera assessment</b><span class="sp"></span><span id="clock">--:--</span><button class="btn" id="xit" style="background:none;color:inherit;border:0">Exit</button></div>
+  <div id="ft"><b>Inspera assessment</b><span class="sp"></span>
+    <span id="vw" style="display:flex;align-items:center;gap:6px"><input id="vol" type="range" min="0" max="1" step="0.05" value="1" style="width:110px;display:none"><button id="vb" title="Volume" style="border:0;background:none;padding:4px;color:#000;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg></button></span>
+    <span id="clock">--:--</span></div>
 </section>
 
-<section id="s-result" class="screen">
-  <div class="hwrap"><div class="center" style="width:min(780px,94vw)">
-    <div class="logo">IELTS</div>
-    <h1>Reading results</h1>
-    <div id="rsum"></div>
-    <div id="rtab"></div>
-    <p><button class="btn" id="fin">Finish</button></p>
-  </div></div>
-</section>
+<section id="s-result" class="screen"><div class="hwrap"><div class="center" style="width:min(780px,94vw)">
+  <div class="logo">IELTS</div><h1>Listening results</h1>
+  <div id="rsum"></div><div id="rtab"></div>
+  <p><button class="btn" id="fin">Finish</button></p>
+</div></div></section>
 
 <div id="pop"></div>
-<div id="notes"><b>Notes</b> <button id="ncl" style="float:right;border:0;background:none">✕</button><div id="nl"></div></div>
-<div id="xo" class="ov" style="z-index:98"><div class="box" style="text-align:center"><h3>Exit test?</h3><p id="xt">If you exit, your answers will be submitted. Enter the invigilator code to continue.</p>
-  <input id="xc" type="text" maxlength="6" autocomplete="off" data-lpignore="true" data-1p-ignore="true" spellcheck="false"><div style="margin-top:10px"><button class="btn" id="xok">Exit and submit</button> <button class="btn ghost" id="xno">Cancel</button></div>
-  <div id="xe" style="color:#c00;min-height:20px;margin-top:8px"></div></div></div>
+<div id="notes"><div class="nh"><b>Notes</b><button class="hb" id="ncl">Close</button></div><div id="nl"></div></div>
+<div id="opt" class="ov" style="z-index:90"><div class="box" id="optc"></div></div>
+
 <div id="off">No internet connection — your answers are kept on this computer. Tell the invigilator.</div>
 <div id="snd" class="ov" style="z-index:97"><div class="box" style="text-align:center"><h3 id="sh"></h3><p id="sm"></p><button id="sr" class="btn" style="display:none">Retry</button></div></div>
 <div id="toast"></div>
-<div id="opt" class="ov"><div class="box" id="optc"></div></div>
 <div id="warn"><span id="warnt"></span><button id="warnb">Return to full screen</button></div>
 
 <script>
@@ -182,11 +155,12 @@ mark.hl{background:#ff0;color:#000}mark.nt{background:#8ec5ff;color:#000}
 const CONFIG={
   supabase:{
     url:"https://phrpmuywbdrffszlrxls.supabase.co",
-    key:"sb_publishable_nf3q16KzyvUaC3mMT5bYAw_6AU3ARqI"   /* publishable key: safe in the browser */
+    key:"sb_publishable_nf3q16KzyvUaC3mMT5bYAw_6AU3ARqI"
   },
-  minutes:60,
-  lockdown:true,        /* fullscreen guard + blocked hotkeys; set false for home practice */
-  proctorCode:"123"
+  audioUrl:"materials/listening-audio.mp3",
+  reviewSec:120,       /* extra time to check answers after the audio ends (2 minutes) */
+  fallbackMin:40,      /* used only if the audio length cannot be read */
+  lockdown:true
 };
 
 /* ================= SUPABASE (plain REST, no SDK) ================= */
@@ -201,107 +175,68 @@ async function rpc(fn,args){
   return j;
 }
 
-/* ================= TEST DATA (V10T9 Reading) ================= */
-/* [[n]] text gap | [[n:r:question|opts]] radio ("=" = literal opts) | [[n:s:A,B|label]] select | [[n:i:bank]] drag slot */
-const PS=(t,sub,a,L)=>`<h3 class="c">${t}</h3>${sub?`<p class="sub"><i>${sub}</i></p>`:''}`+a.map((x,i)=>`<p>${L?`<b>${L[i]}</b> `:''}${x}</p>`).join('');
-const TFNG='=TRUE;FALSE;NOT GIVEN';
-const YNNG='=YES;NO;NOT GIVEN';
+/* ================= TEST DATA ================= */
+/* [[n]] text gap | [[n:r:question|opts]] radio | [[n:g:A,B,C|label]] grid row */
+const G7='A,B,C,D,E,F,G',G6='A,B,C,D,E,F';
+const grid=(h,rows)=>`<table class="tb gt"><tr><th></th>${h.split(',').map(x=>`<th>${x}</th>`).join('')}<th></th></tr>${rows}</table>`;
 const PARTS=[
- {from:1,to:13,html:`<div class="pbar"><b>Part 1</b>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.</div><div class="split"><div>${PS('The life of Beatrix Potter','The children’s author and illustrator who created Peter Rabbit',[
-`Beatrix Potter is one of the best-selling children’s authors of all time. Her popular series of books that includes The Tale of Peter Rabbit was first published over one hundred years ago and has never been out of print. Generations of children have enjoyed her many stories and illustrations, all of which celebrate the English way of life and rural landscape through the adventures of animals.`,
-`Born into a comfortable middle-class family in London in 1866, Potter spent much of her early life in her own company. She was educated at home by a governess and rarely saw her brother, Bertram, who was sent to boarding school. Having little social contact with children of her own age, Potter was drawn into a private world of writing. When she was 15, she began to keep a diary written in a secret code of her own invention. Even Beatrix herself, when she read back over it in later life, found it difficult to understand. It was not until 15 years after her death that the code was cracked. To the outside world Beatrix seemed shy and reserved, but in her diary, she expressed herself freely and was critical of the work of several contemporary artists.`,
-`Potter was a naturally gifted artist, and with the aid of some art lessons she also learned the technical side of drawing. Throughout her childhood she looked after many animals – rabbits, frogs and even bats – and sketched them constantly, gradually improving her work by sketching in museums. She was also interested in natural history. She would spend many hours drawing wildlife such as fungi and flowers, and at one time she had an ambition to develop this scientific interest. An uncle tried to help her enrol at the Royal Botanic Gardens at Kew in London, but she was rejected because of her gender. Nevertheless, she won respect from the scientific establishment for her illustrations and her contribution to mycology, the study of fungi.`,
-`When Potter was in her early twenties, her parents tried to arrange a husband for her. Many suitable suitors were found; however, Potter turned them all down. Fiercely independent, she disliked the idea of being tied to a domestic life that, at that time, consisted mostly of staying at home and raising children. Thus – unusually for British women of the period – she remained single and lived in her parents’ home.`,
-`For several years Potter tried to get her first children’s book, The Tale of Peter Rabbit, published. Her initial attempts were unsuccessful, but she persevered, and eventually Frederick Warne & Co. accepted the book. It was finally published in 1902, when Potter was 36, though the publishers did not expect it to sell many copies. The project was given to the youngest brother in the firm, Norman Warne, as his first assignment – essentially a test. Luckily, he warmed to both the book and its author. Determined to make it a success, he worked closely with Potter, poring over every detail. It was Norman who insisted that each illustration should be in colour, while Potter insisted the book remain small enough for children to hold easily. By the end of the year, 28,000 copies were in print.`,
-`The relationship between Warne and Potter blossomed, and they eventually became engaged. However, Potter’s parents disapproved because of his occupation. They relented only on condition that the couple live apart for six months to give Potter time to reconsider. Tragically, before the wedding could take place, Warne developed pernicious anaemia, a blood disease, and passed away. Potter was devastated and wrote to his sister, Millie, “He did not live long, but he fulfilled a useful, happy life. I must try to make a fresh beginning next year.”`,
-`After Warne’s death, Potter moved to the Lake District in northern England. In 1905 she bought a small farm there, and for the next eight years she busied herself writing more books, some set in or around the area. She remained there for the rest of her life, but failing eyesight eventually forced her to stop writing children’s books. Instead, she devoted herself to breeding sheep and helping to conserve farms in the district. Thanks to the proceeds from her successful books and a later inheritance, Potter was able to buy many working farms. On her death she left more than 4,000 acres to the National Trust, an organisation that protects historic buildings and countryside in England. As a result, her beloved landscape is now accessible to countless visitors.`])}</div>
- <div><h4>Questions 1–6</h4><p>Complete the notes below.</p><p>Write <b>ONE WORD ONLY</b> from the passage for each answer.</p>
- <p><b>Beatrix Potter</b></p>
- <p><b>Success as an author</b></p><ul><li>Her books have been in print for more than 100 years.</li></ul>
- <p><b>Childhood</b></p><ul>
- <li>She received lessons at home from a [[1]]</li>
- <li>She wrote in her [[2]] in code.</li>
- <li>She disliked the work of some [[3]] of the time.</li>
- <li>She took lessons in drawing.</li>
- <li>She practised drawing things she saw when she visited [[4]]</li></ul>
- <p><b>Life as a young adult</b></p><ul>
- <li>Her [[5]] to have a career in natural history was not realised.</li>
- <li>Her illustrations were recognised as assisting research into [[6]]</li></ul>
- <h4>Questions 7–13</h4><p>Do the following statements agree with the information given in Reading Passage 1?</p><p>Write<br><b>TRUE</b> if the statement agrees with the information<br><b>FALSE</b> if the statement contradicts the information<br><b>NOT GIVEN</b> if there is no information on this</p>
- [[7:r:The life of a typical married woman at that time appealed to Potter.|${TFNG}]]
- [[8:r:Potter’s publishers insisted on changing the title of her first book.|${TFNG}]]
- [[9:r:The publishers doubted whether Potter’s first book would be successful.|${TFNG}]]
- [[10:r:Norman Warne suggested Potter include black-and-white illustrations in her first book.|${TFNG}]]
- [[11:r:At first, Potter’s parents disapproved of Norman Warne as a potential husband.|${TFNG}]]
- [[12:r:Potter continued writing children’s books until her death.|${TFNG}]]
- [[13:r:Potter’s gifts to the National Trust was the largest in recent times.|${TFNG}]]</div></div>`},
-
- {from:14,to:26,html:`<div class="pbar"><b>Part 2</b>You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.</div><div class="split"><div>${PS('The Purpose of Facial Expressions','Do facial expressions reflect inner feelings? Or are they social devices for influencing others?',[
-`The use of facial expressions for measuring people’s emotions has dominated psychology since the late 1960s. This was when Paul Ekman of the University of California pioneered the idea that, by carefully measuring facial expression, he could evaluate people’s true emotions. Ekman carried out experiments in which people were asked to label photos of basic facial expressions – such as a smile, frown or scowl – with words for emotions. He found, for example, that a smile represented joy and a scowl represented anger. In fact, since the 1970s Ekman has dominated the field of emotion research with his theory that when an emotion occurs, a large number of electrical impulses also occur, creating specific facial expressions and other physiological changes, such as increased or decreased heart rate or heightened blood pressure.`,
-`Many took Ekman’s work to imply that facial expressions precisely indicated people’s feelings. However, this theory has been attacked by a number of psychologists, such as Alan Fridlund of the University of California, who claim that there is no one-to-one correspondence between facial expressions and emotions. Expressions evolved to set off certain behaviors in other people, says Fridlund. So, a smile may prompt people to approach, a scowl may warn them to stay away, and a look of sadness may elicit words of sympathy and reassurance. In other words, in Fridlund’s view, facial expressions are inherently social – they involve not one, but two or more people. Even when people are alone, they are holding a dialog with another person internally, or imagining themselves in a social situation.`,
-`Thus, Fridlund thinks of facial expressions as tools for influencing social interactions, a view which, he claims, enables us to begin predicting when certain facial expressions will occur. This in turn will allow more precise theories about social interactions. His studies find that expressions occur most often during pivotal points, the turning points in social interactions – during greetings, social crises, or times of appeasement, for example. At these pivotal points there is an approach, or closeness, or more intimacy, and facial expressions, as well as gestures, open up the possibilities of various social interactions.`,
-`Although much work on the emotions relies on a link between facial expression and emotions, psychologist James Russell, of the University of British Columbia, says there is very little evidence supporting such a connection. ‘There’s some sense in which faces express emotion, but only in the sense that everything expresses emotion,’ says Russell, a long-time critic of the expression-emotion link. ‘Music does, posture does, words do, tone of voice does, your behavior does. The real question is, “Is there anything special about faces?” And there we really do not know much. What is more likely, argues Russell, is that facial expressions tell others something about a person’s overall mood and context, rather than provide details about specific emotions.’`,
-`Others, including Ekman, argue that the face can display information about emotions, but they admit that it is not reliable one hundred percent of the time. And those who only examine faces to study emotion will jump to false conclusions. But according to Ekman, to say, as Fridlund does, that there is no connection at all between facial expressions and emotions is simply wrong. ‘There is a link between facial expression and emotion,’ agrees developmental psychologist Linda Camras of DePaul University, ‘but it’s not a one-to-one kind of relationship as many once thought.’ She believes there are many situations where emotion is experienced, yet no basic facial expression is displayed. And there are times when a facial expression appears with no corresponding emotion.`,
-`Ekman’s theory states that if the emotion comes on slowly or is rather weak, the feeling might not be strong enough to trigger the expression. This would explain why there can sometimes be emotion without expression, he argues. In addition, cultural rules – which determine when and whether people of certain cultures display emotional expressions – can prevent this otherwise automatic process from being completed. Facial expressions evolved in humans as signals to others about how they feel, says Ekman. At times, though, it may be uncomfortable or inconvenient for us to let others know our emotions. But in the long run, over the course of evolution, it was useful to us as signalers: an angry look on someone’s face may be a warning that they are preparing to behave in an angry fashion.`,
-`Although Fridlund disagrees with Ekman on certain matters, the two basically share the opinion that facial expressions indicate people’s future actions. The area of dispute between Fridlund and Ekman draws attention away from their major areas of agreement, says Joseph Campos of the University of California. Indeed, he says, ‘there is profound agreement that the face, along with the voice, body posture and hand gestures, forecasts to outside observers what people will do next.’ He goes on to say, ‘The face is a component [of emotion], but to make it the center of study of the human being experiencing an emotion is like saying the only thing you need to study in a car is the transmission. Not that the transmission is unimportant, but it’s only part of an entire system.’`],['A','B','C','D','E','F','G'])}</div>
- <div><h4>Questions 14–18</h4><p>Reading Passage 2 has seven paragraphs, <b>A–G</b>.</p><p>Which paragraph contains the following information?</p><p>Select the correct letter, <b>A–G</b>, for each question.</p>
- [[14:s:A,B,C,D,E,F,G|a recognition that facial expressions do not always provide a true guide to feelings]]
- [[15:s:A,B,C,D,E,F,G|examples of ways that a person’s facial expression can affect someone else’s actions]]
- [[16:s:A,B,C,D,E,F,G|a reference to reasons for hiding emotions]]
- [[17:s:A,B,C,D,E,F,G|examples of times when facial expressions are used especially frequently]]
- [[18:s:A,B,C,D,E,F,G|examples of changes inside the body when an emotion is felt]]
- <h4>Questions 19–23</h4><p>Look at the following statements (Questions 19–23) and the list of researchers below.</p><p>Match each statement with the correct researcher, <b>A–E</b>.</p><p>Drag the correct researcher into the box next to each statement.</p><p><b>NB</b> You may use any letter more than once.</p>
- <p>[[19:i:rs]] Focusing on the face in researching emotions is similar to researching a large structure by looking at just one small unit of it.</p>
- <p>[[20:i:rs]] Facial expressions developed in order to encourage other people to react in particular ways.</p>
- <p>[[21:i:rs]] Although certain researchers have different opinions about various points, they share some important ideas.</p>
- <p>[[22:i:rs]] Both emotion and expression can exist independently of each other in certain circumstances.</p>
- <p>[[23:i:rs]] It cannot be proved that there is a connection between facial expression and real emotion.</p>
- <div class="bk wl ctr"><b>List of Researchers</b>{{rs*|A Paul Ekman;B Alan Fridlund;C James Russell;D Linda Camras;E Joseph Campos}}</div>
- <h4>Questions 24–26</h4><p>Complete the sentences below.</p><p>Write <b>ONE WORD ONLY</b> from the passage for each answer.</p>
- <p>In Fridlund’s view, a [[24]] on someone’s face may be intended as an invitation to come nearer.</p>
- <p>According to Fridlund, when we are by ourselves we still use facial expressions because we are having a [[25]] with someone in our minds.</p>
- <p>Fridlund considers facial expressions to be [[26]] that can affect our contact with other people.</p></div></div>`},
-
- {from:27,to:40,html:`<div class="pbar"><b>Part 3</b>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</div><div class="split"><div>${PS('Let’s all be friends','New research shows how the people we are in social contact with can influence us for better – and worse. Governments should take heed',[
-`From healthcare to climate change, governments today face a range of problems in which they must persuade people to change their behaviour. But maybe instead of relying on their powers of persuasion, governments should consider using the science of social networks as a tool to do this. True, many claims for the power of these are based on the hype surrounding major social networking websites. But the basic idea is simple: people can join together in groups with particular patterns of social links, and these patterns then have important effects on the way they behave.`,
-`The shape of these networks has surprising effects. Take an unlikely example: stage musicals. Brian Uzzi is a sociologist at Northwestern University in Chicago. He is also a big fan of musicals. Musicals have been big business for decades, but investors have to guess which shows will be a hit. Bye Bye Birdie, a profitable 1960 production, ran for 607 nights. Bring Back Birdie, its 1981 sequel, closed after just four. Intrigued, Uzzi used network science to find out why.`,
-`He investigated 321 American musicals that were launched between 1945 and 1989, paying particular attention to whether the team of director, producers, choreographers and writers had worked together before. After crunching the statistics, he discovered something remarkable. Teams who had never worked together, perhaps unsurprisingly, fared poorly: their weak networks meant a lack of creative vision, and lots of failures. And at the other extreme, teams that had worked together successfully also tended to produce flops. Sometimes, lacking outside creative input, the team just rehashed the same ideas that worked last time; sometimes, lacking newcomers, they developed their vision in unwise ways. Either way, lightning rarely struck twice. But, in between, Uzzi found a point of balance. Groups with exactly the right mix of new and old participants reliably produced hits. This variation in the ‘density’ of the ties allowed easy communication and fostered greater creativity – new ideas from the outsiders meshed with the experience of the insiders. It made no difference whether a musical was about cats or rollerskating, or who starred in it – what mattered was the network binding its team together.`,
-`All this has some intriguing implications for policy. Take health. Network science shows that teenagers are more likely to eat junk food if friends of their friends (whom they don’t know) eat it too. That said, teenagers may change to a better diet if their friends eat healthily. Here, governments could make budget savings. Let’s say a health authority has £100, and wants to get ten people to improve their diets. If it spends £10 on each person, one at a time, perhaps one might do so. But imagine if instead it brought them together in a new network. Spend £100 on this new group, and three out of the ten people might change their eating habits.`,
-`If policies which involve the use of social networks could make musicals profitable and help teenagers eat sensibly, there is no obvious reason why the same techniques could not be used to tackle other problems. More generally, if creating the right type of social networks helps people get on in life, shouldn’t the state seek to help people build such links? Experts in ‘social capital’ theory have pushed this for years, to little practical effect. But they do have a point: governments should try to build new social systems that support social ties, and design policies to take them into account.`,
-`How might this work? If working parents with young children had better social links, they could save money on childcare by relying on friends, or even setting up their own childcare systems. Why then should schools not try to introduce more parents to each other? Elsewhere, we know that prisoners who keep good social links to the outside world find it easier to rehabilitate. So helping them keep in touch with people outside should be a specific aim. Even if prisoners occasionally use social networking sites to misbehave, the recent decision to ban some prisoners in the UK from using the sites was probably a move in the wrong direction.`,
-`And social networks could bring even greater benefits to society. Innovation in business is strongly influenced by the network structure of project teams, and by communication between trading partners or scientists. Policies could tap into this, just as they could try to set up new social norms in, for example, domestic energy conservation.`,
-`Perhaps the most exciting prospect is helping people who feel cut off from the rest of society. In the USA, researchers have asked people whom they like to spend free time with, or discuss personal matters with. It turns out that the average US citizen has 4.3 such social contacts (including spouses, siblings and friends), but over 4 per cent of adults – or perhaps as many as 10 million people – report having not one such person.`,
-`All of this suggests that new, network-infused policies can help governments unpick pressing problems without too much financial outlay. They might even help to bridge the divide between parties such as conservatives, who have traditionally concerned themselves with individual freedoms, and social democrats, who have worried about the wellbeing of social groups. Network science shows such a distinction to be overly simplistic. Shine a light on how people assemble into groups and you’ll also see how group membership affects each person in that group. Taken together, this could improve policy and help politicians to be more persuasive – in the right sort of way.`])}</div>
- <div><h4>Questions 27–30</h4><p>Choose the correct letter, <b>A, B, C or D</b>.</p>
- [[27:r:What does the writer feel about major internet social networking sites?|They could fulfil a useful function in society.;They need to be carefully controlled.;They should not be used for political purposes.;Their potential dangers have been exaggerated.]]
- [[28:r:What does the writer say about musicals in the second paragraph?|Sequels receive less publicity than the original musicals.;Musicals can be a risky investment in financial terms.;Musicals tended to decline in popularity after the 1960s.;Sociological research methods are rarely applied to musicals.]]
- [[29:r:Uzzi concluded that successful stage musicals illustrate|The importance of having team members who understand statistics.;The influence of the team on the musical’s performers.;The positive effect of having a particular team structure.;The need for team members to be familiar with the musical’s subject matter.]]
- [[30:r:When discussing teenagers with dietary problems, the writer recommends|helping these teenagers to get in touch with one another.;increasing the amount of money spent on these teenagers.;providing classes in healthy eating habits for these teenagers.;encouraging these teenagers to be less influenced by their friends.]]
- <h4>Questions 31–35</h4><p>Do the following statements agree with the claims of the writer?</p><p>Write<br><b>YES</b> if the statement agrees with the claims of the writer<br><b>NO</b> if the statement contradicts the claims of the writer<br><b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this</p>
- [[31:r:Policies involving social networking may be successful in tackling problems connected with business, health and other issues.|${YNNG}]]
- [[32:r:“Social capital” theorists oppose the involvement of the state in helping people build social networks.|${YNNG}]]
- [[33:r:Social networks could allow parents of young children to share child care arrangements.|${YNNG}]]
- [[34:r:School social networking sites have a positive effect on the relationships between teaching staff and parents of young children.|${YNNG}]]
- [[35:r:Allowing prisoners to use social networking sites is a dangerous development that should be stopped.|${YNNG}]]
- <h4>Questions 36–40</h4><p>Complete the summary using the list of words and phrases, <b>A–H</b>, below.</p><p>Drag the correct word or phrase into each box.</p>
- <p><b>Further advantages that social networks could bring to society</b></p>
- <p>In business, building social networks between different companies could result in [[36:i:sum]] while similar policies in relation to the general public could lead to changes in the use of [[37:i:sum]] It might also be possible to use such policies to reduce [[38:i:sum]] At a national level these policies do not require [[39:i:sum]] and the writer claims that social networks may bring political groups closer together, and could also provide more insight into the influence of groups on [[40:i:sum]]</p>
- <div class="bk wl ctr"><b>Words and phrases</b>{{sum|A different individuals;B social conflict;C social isolation;D opposing concept;E large budget;F new ideas;G personal growth;H natural resources}}</div></div></div>`}
+ {from:1,to:10,html:`<div class="pbar"><b>Part 1</b>Listen and answer questions 1–10.</div>
+  <h4>Questions 1–5</h4><p>Complete the table below.</p><p>Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p>
+  <h3 class="c">Part-time Student Jobs</h3>
+  <table class="tb"><tr><th>Company name &amp; type</th><th>Vacancy</th><th>Hours</th><th>Job reference</th><th>Contact details</th></tr>
+  <tr><td>Powers (the clothing manufacturer)</td><td>in the [[1]] as a machine operator</td><td>evening: 7 to 11 p.m.</td><td>CGY21</td><td>Mrs [[2]]<br>Tel: 01764 875234</td></tr>
+  <tr><td>Cottons (the [[3]])</td><td>in the [[4]] section</td><td>6 to 10 p.m.</td><td>[[5]]</td><td>go to the Information Office</td></tr></table>
+  <h4 style="margin-top:30px">Questions 6–10</h4><p>Complete the notes below.</p><p>Write <b>ONE WORD ONLY</b> for each answer.</p>
+  <div class="bk"><p><b>Other ways to find a job:</b></p><ul><li>look in shops for [[6]] for jobs as sales staff</li><li>buy a [[7]]</li><li>visit an [[8]]</li></ul>
+  <p><b>For interview:</b></p><ul><li>need a student card</li><li>can use a [[9]] as referee</li></ul>
+  <p><b>After interview:</b></p><ul><li>complete the [[10]] form</li></ul></div>`},
+ {from:11,to:20,html:`<div class="pbar"><b>Part 2</b>Listen and answer questions 11–20.</div>
+  <h4>Questions 11–15</h4><p>Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</p><h3 class="c">Driving in the UK</h3>
+  [[11:r:In order to exchange a driving licence, all drivers must|provide a medical report.;have a current non-UK driving licence.;prove that they are resident in the UK.]]
+  [[12:r:What does the speaker say about translations of driving licences?|They are not always necessary.;Drivers should get official translations.;The company has a translation service.]]
+  [[13:r:Why are some photos for the application form rejected?|They show a person wearing glasses.;The background is cream instead of grey.;They are in poor condition.]]
+  [[14:r:The speaker advises using the checking service because|it speeds up the process of applying for a licence.;some questions on the form can be confusing.;the service is free of charge.]]
+  [[15:r:The speaker says that when getting car insurance, it is advisable to|look for cheap offers.;use an internet-based company.;get a personal recommendation.]]
+  <h4 style="margin-top:30px">Questions 16–20</h4><p>Which traffic feature does each of the following cities have?</p><p>Choose <b>FIVE</b> answers from the box and choose the correct letter, <b>A–G</b>, next to Questions 16–20.</p>
+  <div class="ob"><p class="t">Traffic features</p><p><b>A</b> clear road signs</p><p><b>B</b> sufficient parking</p><p><b>C</b> conveniently located park-and-ride service</p><p><b>D</b> efficient ring road</p><p><b>E</b> multi-lane roads into city</p><p><b>F</b> effective traffic lights</p><p><b>G</b> safe speed limits</p></div>
+  ${grid(G7,`[[16:g:${G7}|London]][[17:g:${G7}|Edinburgh]][[18:g:${G7}|Cardiff]][[19:g:${G7}|Manchester]][[20:g:${G7}|Oxford]]`)}`},
+ {from:21,to:30,html:`<div class="pbar"><b>Part 3</b>Listen and answer questions 21–30.</div>
+  <h4>Questions 21–26</h4><p>Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</p><h3 class="c">Choosing Electives</h3>
+  [[21:r:Why do Rick and Anita decide to discuss their electives immediately?|They have to make their choices of electives that day.;Some electives will fill up quickly.;They will both be busy later.]]
+  [[22:r:What is included in the compulsory courses for all students?|a language class;a business class;a mathematics class]]
+  [[23:r:In order to choose a new class Rick and Anita will|consult some other students about the teaching.;ask the professor what he recommends.;look at whether it is examined or not.]]
+  [[24:r:Rick and Anita agree that the Statistics class|would be useful.;is at an inconvenient time.;would mean a lot of work.]]
+  [[25:r:Anita found her adviser’s comment about the Art and Design course|surprising.;confusing.;valuable.]]
+  [[26:r:Rick and Anita are both unsure about|how they have to register their choices.;when some of the courses take place.;the amount of practical work each course involves.]]
+  <h4 style="margin-top:30px">Questions 27–30</h4><p>Which opinion is expressed about each of the following electives the students did last year?</p><p>Choose <b>FOUR</b> answers from the box and choose the correct letter, <b>A–F</b>, next to Questions 27–30.</p>
+  <div class="ob"><p class="t">Opinions</p><p><b>A</b> It improved as it went on.</p><p><b>B</b> The professor’s notes were very detailed.</p><p><b>C</b> It involved a lot of practical work.</p><p><b>D</b> The professor explained things clearly.</p><p><b>E</b> There were useful materials online.</p><p><b>F</b> It was harder than expected.</p></div>
+  ${grid(G6,`[[27:g:${G6}|Metallurgy]][[28:g:${G6}|Fluid Mechanics]][[29:g:${G6}|Computing]][[30:g:${G6}|Energy Economics]]`)}`},
+ {from:31,to:40,html:`<div class="pbar"><b>Part 4</b>Listen and answer questions 31–40.</div>
+  <h4>Questions 31–40</h4><p>Complete the notes below.</p><p>Write <b>ONE WORD ONLY</b> for each answer.</p>
+  <h3 class="c">Helping the Northern Bald Ibis to Survive</h3>
+  <div class="bk"><p><b>The Northern Bald Ibis</b></p><ul><li>It was quite common in central Europe.</li><li>Today, important colonies are found in North Africa in areas which are [[31]] but not far from the sea.</li><li>It has a black body, shiny wings and a featherless head.</li><li>It has a diverse diet.</li><li>If the Ibis disappears, the number of [[32]] could increase.</li></ul>
+  <p><b>Causes of decline of the Northern Bald Ibis</b></p><ul><li>[[33]] in areas where the Ibis once lived leads to habitat destruction.</li><li>[[34]], especially young Ibis, has also led to fewer birds.</li><li>Little has been done by governments to protect them.</li></ul>
+  <p><b>The Ibis migration project</b></p><ul><li>Birds in captivity still retain the migration instinct.</li><li>Dr Fritz was inspired by a [[35]] about Canadian geese.</li><li>He decided to try a similar project with Ibis chicks he was studying in a [[36]]</li><li>The aim was to reintroduce a group of Ibis which would migrate independently.</li><li>The birds follow an ultralight aircraft from their breeding centres to their wintering area in southern [[37]]</li><li>They travel more than 1,000 kilometres.</li><li>The first migration of Ibis was a complete [[38]]</li><li>The Ibis may be attacked by other birds such as [[39]]</li><li>GPS devices have been used to monitor the birds’ behaviour.</li><li>The [[40]] of the Ibis is analysed for information about physiological changes.</li></ul></div>`}
 ];
 const TOTAL=40;
 
 /* ================= STATE ================= */
-const LS='sp_mock';
-const S={cand:null,part:0,q:1,ans:{},flag:{},notes:[],dom:{},end:0,fin:false,locked:false,on:false,warn:0,lastWarn:0};
-let tickId=null,saveT=null;
+const S={cand:null,part:0,q:1,ans:{},flag:{},dom:{},notes:[],end:0,t0:0,review:false,fin:false,locked:false,on:false,warn:0,lastWarn:0};
+let tickId=null,saveT=null,aud=null;
 const $=id=>document.getElementById(id);
 const hx=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)};
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 const A=n=>S.ans[n]||'';
 const partOf=n=>PARTS.findIndex(p=>n>=p.from&&n<=p.to);
+/* total time = audio length + review time, shown on the start screen */
+const fmtT=t=>{const m=Math.floor(t/60),s=t%60;return m+' minutes'+(s?' '+s+' seconds':'')};
+(function(){const m=new Audio();m.preload='metadata';
+  m.onloadedmetadata=()=>{if(isFinite(m.duration))$('tt').textContent='Total time: '+fmtT(Math.round(m.duration+CONFIG.reviewSec))+' (audio + '+CONFIG.reviewSec/60+' minutes to check answers)'};
+  m.onerror=()=>{$('tt').textContent='Total time: audio length + '+CONFIG.reviewSec/60+' minutes'};
+  m.src=CONFIG.audioUrl})();
 
-/* ================= LOCKDOWN ================= */
+/* ================= LOCKDOWN + WARNINGS ================= */
 async function lockdown(){
   if(!CONFIG.lockdown)return;
   try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{}
@@ -310,7 +245,7 @@ async function lockdown(){
 function violate(why){
   if(!S.locked||S.fin)return;
   const now=Date.now();
-  if(now-S.lastWarn>2000){S.warn++;S.lastWarn=now;persist()}   /* one warning per event, even when several browser events fire together */
+  if(now-S.lastWarn>2000){S.warn++;S.lastWarn=now}
   $('warnt').textContent=why==='fs'?'Do not exit full screen.':'Do not leave the test window.';
   $('warn').classList.add('on');
 }
@@ -321,19 +256,11 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 addEventListener('focus',()=>{if(document.fullscreenElement)warnOff()});
 $('warnb').onclick=async()=>{await lockdown();warnOff()};
 addEventListener('keydown',e=>{
-  if(!S.locked)return;
-  const k=e.key;
+  if(!S.locked)return;const k=e.key;
   if(e.ctrlKey||e.altKey||e.metaKey||/^F\d+$/.test(k)||['Escape','PrintScreen','ContextMenu','Meta','OS'].includes(k)){e.preventDefault();e.stopPropagation()}
 },true);
-['contextmenu','copy','cut','paste','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(S.locked&&!(ev==='dragstart'&&e.target.closest&&e.target.closest('.tok')))e.preventDefault()},true));
+['contextmenu','copy','cut','paste','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(S.locked)e.preventDefault()},true));
 addEventListener('beforeunload',e=>{if(S.locked&&!S.fin){e.preventDefault();e.returnValue=''}});
-$('xit').onclick=()=>{$('xc').value='';$('xe').textContent='';$('xo').classList.add('on');setTimeout(()=>$('xc').focus(),50)};
-$('xno').onclick=()=>$('xo').classList.remove('on');
-$('xok').onclick=()=>{
-  if($('xc').value!==CONFIG.proctorCode){$('xe').textContent='Incorrect code.';return}
-  $('xo').classList.remove('on');finish();
-};
-$('xc').addEventListener('keydown',e=>{if(e.key==='Enter')$('xok').click()});
 setInterval(()=>{const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
 
 /* ================= LOGIN → ID ASSIGNMENT ================= */
@@ -342,7 +269,7 @@ $('fn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('go').disabled)$('
 $('go').onclick=async()=>{
   const name=$('fn').value.trim();$('go').disabled=true;$('lm').textContent='';
   try{
-    const r=await rpc('start_attempt',{p_name:name});
+    const r=await rpc('start_attempt',{p_name:name,p_section:'listening'});
     S.cand={name,id:r.candidate_id,attempt:r.attempt_id};
     $('rid').textContent=S.cand.id;$('rname').textContent=name;show('s-ready');
   }catch(e){
@@ -350,66 +277,44 @@ $('go').onclick=async()=>{
     $('go').disabled=false;
   }
 };
-/* a test interrupted by a reload can be resumed */
-(function(){
-  try{
-    const st=JSON.parse(localStorage.getItem(LS)||'null');
-    if(!st||!st.cand)return;
-    $('lk').innerHTML=`<div class="card"><b>Unfinished test: ${hx(st.cand.id)}</b><p>${hx(st.cand.name)}</p><button class="btn" id="rsm">Resume test</button></div>`;
-    $('rsm').onclick=async()=>{
-      S.cand=st.cand;S.ans=st.ans||{};S.flag=st.flag||{};S.end=st.end;S.warn=st.warn||0;S.lastWarn=0;S.notes=[];S.dom={};
-      await lockdown();S.locked=CONFIG.lockdown;begin();
-    };
-  }catch{}
-})();
 $('st').onclick=async()=>{
-  S.ans={};S.flag={};S.notes=[];S.dom={};S.warn=0;S.lastWarn=0;S.end=Date.now()+CONFIG.minutes*60000;
-  await lockdown();S.locked=CONFIG.lockdown;begin();
+  S.ans={};S.flag={};S.dom={};S.notes=[];S.warn=0;S.lastWarn=0;S.review=false;
+  S.t0=Date.now();S.end=S.t0+CONFIG.fallbackMin*60000;
+  await lockdown();S.locked=CONFIG.lockdown;
+  aud=new Audio(CONFIG.audioUrl);aud.preload='auto';aud.volume=+$('vol').value;
+  aud.onended=()=>{S.review=true;S.end=Date.now()+CONFIG.reviewSec*1000;const b=$('ban');if(b)b.style.display='block'};
+  aud.onerror=()=>toast('Audio failed to load. Call the invigilator.');
+  aud.play().catch(()=>toast('Audio blocked. Call the invigilator.'));
+  begin();
 };
+$('vb').onclick=()=>{const v=$('vol');v.style.display=v.style.display==='none'?'':'none'};
+$('vol').oninput=()=>{if(aud)aud.volume=+$('vol').value};
 
 /* ================= TEST ENGINE ================= */
 function begin(){
   S.part=0;S.q=1;S.fin=false;S.on=true;
-  $('cid').textContent=S.cand.id;
-  show('s-test');$('notes').classList.remove('on');renderPart();
+  $('cid').textContent=S.cand.id;show('s-test');renderPart();
   clearInterval(tickId);tickId=setInterval(tick,300);tick();
 }
 function renderPart(){
   let d=S.dom[S.part];
-  if(!d){d=S.dom[S.part]=document.createElement('div');build(d,PARTS[S.part].html)}
-  $('body').replaceChildren(d);
-  nav();mark();
-}
-function dividers(d){
-  d.querySelectorAll('.split').forEach(s=>{
-    const h=document.createElement('div');h.className='dv';h.title='Drag to resize';h.innerHTML='<button tabindex="-1" aria-label="Resize panes">↔</button>';
-    s.insertBefore(h,s.children[1]);
-    h.onpointerdown=e=>{
-      e.preventDefault();h.setPointerCapture(e.pointerId);const r=s.getBoundingClientRect();
-      h.onpointermove=ev=>{
-        const p=Math.max(20,Math.min(80,(ev.clientX-r.left)/r.width*100)),st=document.documentElement.style;
-        st.setProperty('--lw',p+'fr');st.setProperty('--rw',(100-p)+'fr');
-      };
-      h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null};
-    };
-  });
+  if(!d){d=S.dom[S.part]=document.createElement('div');d.className='pg';build(d,PARTS[S.part].html)}
+  const ban=document.createElement('div');ban.id='ban';ban.textContent=`Audio finished. You have ${CONFIG.reviewSec/60} minutes to check your answers.`;
+  ban.style.display=S.review?'block':'none';
+  $('body').replaceChildren(ban,d);nav();mark();requestAnimationFrame(placeFlags);
 }
 function build(d,tpl){
   const rnd=Math.random().toString(36).slice(2,8);
   const at='autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"';
   const bm=n=>`<button class="bm ${S.flag[n]?'on':''}" data-b="${n}" title="Bookmark"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M1 1h12v16l-6-4-6 4z"/></svg></button>`;
   const esc=x=>x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  let html=tpl.replace(/\{\{(\w+)(\*?)\|([^}]*)\}\}/g,(m,id,mu,it)=>`<div class="bank" data-bank="${id}" data-multi="${mu?1:0}">${it.split(';').map(x=>{const v=x.split(' ')[0];const tx=x.slice(v.length+1);return `<span class="tok" draggable="true" data-v="${v}" data-t="${tx.replace(/"/g,'&quot;')}"><span class="gr">⋮⋮</span><span class="tx"><b>${v}</b> ${tx}</span></span>`}).join('')}</div>`);
-  html=html.replace(/\[\[(\d+)(?::(\w+)(?::([^\]]*))?)?\]\]/g,(m,n,t,a)=>{
+  d.innerHTML=tpl.replace(/\[\[(\d+)(?::(\w+)(?::([^\]]*))?)?\]\]/g,(m,n,t,a)=>{
     const v=A(n),nm='f'+rnd+n;
-    if(t==='r'){const [st,o]=a.split('|'),lit=o[0]==='=',os=(lit?o.slice(1):o).split(';');return `<div class="q mc" data-q="${n}"><div><b>${n}</b> ${st} ${bm(n)}</div>${os.map((x,i)=>{const L=lit?x:'ABCDEFGH'[i];return `<label><input type="radio" name="${nm}" data-q="${n}" value="${L}" ${v===L?'checked':''}> ${lit?'':`<b>${L}</b> `}${x}</label>`}).join('')}</div>`}
-    if(t==='s'){const [o,l]=a.split('|');return `<div class="q dr" data-q="${n}"><b style="margin-right:8px">${n}</b><span class="lb">${l||''}</span> <select data-q="${n}" name="${nm}"><option value="">Select…</option>${o.split(',').map(L=>`<option ${v===L?'selected':''}>${L}</option>`).join('')}</select>${bm(n)}</div>`}
-    if(t==='i')return `<span class="q" data-q="${n}"><span class="slot" tabindex="0" data-q="${n}" data-bank="${a}"></span>${bm(n)}</span>`;
+    if(t==='r'){const [st,o]=a.split('|');return `<div class="q mc" data-q="${n}"><div><b>${n}</b> ${st} ${bm(n)}</div>${o.split(';').map((x,i)=>{const L='ABCDEFGH'[i];return `<label><input type="radio" name="${nm}" data-q="${n}" value="${L}" ${v===L?'checked':''}> <b>${L}</b> ${x}</label>`}).join('')}</div>`}
+    if(t==='g'){const [o,l]=a.split('|');return `<tr class="q" data-q="${n}"><td><b>${n}</b> ${l}</td>${o.split(',').map(L=>`<td><input type="radio" name="${nm}" data-q="${n}" value="${L}" ${v===L?'checked':''}></td>`).join('')}<td>${bm(n)}</td></tr>`}
     return `<span class="q" data-q="${n}"><input data-q="${n}" name="${nm}" ${at} placeholder="${n}" value="${esc(v)}">${bm(n)}</span>`;
   });
-  d.innerHTML=html;
-  dividers(d);
-  d.querySelectorAll('input[data-q],select[data-q]').forEach(i=>{
+  d.querySelectorAll('input[data-q]').forEach(i=>{
     i.oninput=i.onchange=()=>{S.ans[i.dataset.q]=i.value;nav()};
     i.onfocus=()=>{S.q=+i.dataset.q;nav();mark()};
   });
@@ -417,33 +322,21 @@ function build(d,tpl){
     const n=b.dataset.b;S.flag[n]=!S.flag[n];b.classList.toggle('on',S.flag[n]);
     b.closest('.q').classList.toggle('fl',!!S.flag[n]);nav();
   });
-  /* drag-and-drop banks */
-  const bk=id=>d.querySelector(`.bank[data-bank="${id}"]`);
-  const paint=s=>{const v=A(s.dataset.q),t=v&&bk(s.dataset.bank).querySelector(`.tok[data-v="${v}"]`);s.innerHTML=t?(t.dataset.t||v):s.dataset.q;s.classList.toggle('f',!!t)};
-  const sync=id=>{const b=bk(id);if(!b||b.dataset.multi==='1')return;const used=new Set([...d.querySelectorAll(`.slot[data-bank="${id}"]`)].map(x=>A(x.dataset.q)));b.querySelectorAll('.tok').forEach(t=>{const u=used.has(t.dataset.v);t.classList.toggle('used',u);t.style.visibility=u?'hidden':''})};
-  const setSlot=(s,v)=>{
-    if(v&&bk(s.dataset.bank).dataset.multi!=='1')d.querySelectorAll(`.slot[data-bank="${s.dataset.bank}"]`).forEach(o=>{if(o!==s&&A(o.dataset.q)===v){S.ans[o.dataset.q]='';paint(o)}});
-    S.ans[s.dataset.q]=v;paint(s);sync(s.dataset.bank);nav();
-  };
-  d.querySelectorAll('.slot').forEach(s=>{
-    paint(s);
-    s.onclick=()=>{if(A(s.dataset.q))setSlot(s,'')};
-    s.onfocus=()=>{S.q=+s.dataset.q;nav();mark()};
-    s.onkeydown=e=>{if(e.key==='Backspace'||e.key==='Delete')setSlot(s,'')};
-  });
-  /* click a word/letter to drop it in the current slot (or the first empty one) */
-  d.querySelectorAll('.bank .tok').forEach(t=>t.onclick=e=>{
-    const id=t.parentNode.dataset.bank,slots=[...d.querySelectorAll(`.slot[data-bank="${id}"]`)];
-    const s=slots.find(x=>+x.dataset.q===S.q)||slots.find(x=>!A(x.dataset.q));
-    if(s)setSlot(s,t.dataset.v);
-  });
-  d.querySelectorAll('.bank').forEach(b=>sync(b.dataset.bank));
-  d.ondragstart=e=>{const t=e.target.closest&&e.target.closest('.tok');if(t){e.dataTransfer.setData('text/plain',t.parentNode.dataset.bank+'|'+t.dataset.v);e.dataTransfer.setDragImage(t,10,10)}};
-  d.ondragover=e=>{if(e.target.closest&&e.target.closest('.slot'))e.preventDefault()};
-  d.ondrop=e=>{const s=e.target.closest&&e.target.closest('.slot');if(!s)return;e.preventDefault();const [b,v]=e.dataTransfer.getData('text/plain').split('|');if(b===s.dataset.bank)setSlot(s,v)};
 }
+function placeFlags(){
+  const d=S.dom[S.part];if(!d||!d.isConnected)return;const r0=d.getBoundingClientRect();
+  d.querySelectorAll('.bm').forEach(b=>{
+    const q=b.closest('.q'),r=(q.classList.contains('mc')?q.firstElementChild:q).getBoundingClientRect();
+    b.style.top=(r.top-r0.top+(r.height-22)/2)+'px';
+  });
+}
+addEventListener('resize',placeFlags);
+$('body').addEventListener('mousemove',e=>{
+  const d=S.dom[S.part];if(!d)return;
+  d.querySelectorAll('.bm').forEach(b=>{const r=b.closest('.q').getBoundingClientRect();b.classList.toggle('hv',e.clientY>=r.top&&e.clientY<=r.bottom)});
+});
+$('body').addEventListener('mouseleave',()=>document.querySelectorAll('.bm.hv').forEach(b=>b.classList.remove('hv')));
 function mark(){document.querySelectorAll('.q').forEach(e=>e.classList.toggle('cur',e.dataset.q===String(S.q)))}
-
 function nav(){
   persist();
   let h=PARTS.map((p,i)=>{
@@ -469,30 +362,30 @@ function goQ(n){
   if(n<1||n>TOTAL)return;
   const pi=partOf(n);S.q=n;
   if(pi!==S.part){S.part=pi;renderPart()}
-  const el=$('body').querySelector(`[data-q="${n}"]:is(input,select,.slot)`);
+  const el=$('body').querySelector(`input[data-q="${n}"]`);
   if(el){el.scrollIntoView({block:'center'});el.focus()}else{nav();mark()}
 }
 
-/* ================= TIMER ================= */
+/* ================= TIMER (audio length + review time) ================= */
 function tick(){
   if(!S.on||S.fin)return;
-  const sec=(S.end-Date.now())/1000;
+  let sec;
+  if(!S.review&&aud&&isFinite(aud.duration)&&aud.duration>0)sec=aud.duration-aud.currentTime+CONFIG.reviewSec;
+  else sec=(S.end-Date.now())/1000;
   $('rem').textContent=sec>60?Math.ceil(sec/60)+' minutes remaining':Math.max(1,Math.ceil(sec))+' seconds remaining';
   $('hd').classList.toggle('red',sec<=60);
   if(sec<=0)finish();
 }
 
-/* ================= SAVE + SUBMIT ================= */
-const stash=()=>{try{localStorage.setItem(LS,JSON.stringify({cand:S.cand,ans:S.ans,flag:S.flag,end:S.end,warn:S.warn}))}catch{}};
+/* ================= SAVE + SUBMIT (Supabase RPC) ================= */
 function persist(){
-  stash();
   clearTimeout(saveT);
   saveT=setTimeout(()=>{if(S.cand&&!S.fin)rpc('save_answers',{p_attempt:S.cand.attempt,p_answers:S.ans}).catch(()=>{})},2500);
 }
 async function finish(){
   if(S.fin)return;S.fin=true;S.on=false;clearInterval(tickId);clearTimeout(saveT);
-  stash();
-  const spent=Math.max(0,Math.min(CONFIG.minutes*60,Math.round((Date.now()-(S.end-CONFIG.minutes*60000))/1000)));
+  try{aud&&aud.pause()}catch{}
+  const spent=Math.max(0,Math.round((Date.now()-S.t0)/1000));
   const o=$('snd');o.classList.add('on');let res;
   for(;;){
     $('sh').textContent='Submitting your answers…';$('sm').textContent='Please wait. Do not close this window.';$('sr').style.display='none';
@@ -504,9 +397,7 @@ async function finish(){
       await new Promise(r=>{$('sr').onclick=r});
     }
   }
-  o.classList.remove('on');
-  try{localStorage.removeItem(LS)}catch{}
-  S.locked=false;warnOff();$('xo').classList.remove('on');$('notes').classList.remove('on');
+  o.classList.remove('on');S.locked=false;warnOff();$('notes').classList.remove('on');$('opt').classList.remove('on');hidePop();
   document.exitFullscreen?.().catch(()=>{});
   results(res);
 }
@@ -534,19 +425,20 @@ addEventListener('offline',offUI);addEventListener('online',offUI);
 let hid=0,curR=null;
 const pop=$('pop'),hidePop=()=>pop.style.display='none';
 function showPop(x,y,h){pop.innerHTML=h;pop.style.left=x+'px';pop.style.top=y+'px';pop.style.display='block'}
+const SKIP='input,textarea,button,select,.bm';
 function wrap(r,cls,id){
   const root=r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,list=[];
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){const n=w.currentNode;if(r.intersectsNode(n)&&n.nodeValue.trim()&&!n.parentElement.closest('select,textarea,button,.slot,.gr,.tok'))list.push(n)}
+  while(w.nextNode()){const n=w.currentNode;if(r.intersectsNode(n)&&n.nodeValue.trim()&&!n.parentElement.closest(SKIP))list.push(n)}
   list.forEach(n=>{
     const st=n===r.startContainer?r.startOffset:0,en=n===r.endContainer?r.endOffset:n.length;if(st>=en)return;
     let t=n;if(en<t.length)t.splitText(en);if(st>0)t=t.splitText(st);
     const m=document.createElement('mark');m.className=cls;m.dataset.h=id;t.parentNode.insertBefore(m,t);m.appendChild(t);
   });
 }
-function unmark(id){document.querySelectorAll(`mark[data-h="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove()})}
+function unmark(id){document.querySelectorAll(`mark[data-h="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})}
 document.addEventListener('mouseup',e=>{
-  if(!S.on||e.target.closest('#pop,#notes,textarea,input,select,button,.slot,.gr,.tok,.dv'))return;
+  if(!S.on||e.target.closest('#pop,#notes,#opt,textarea,input,select,button'))return;
   setTimeout(()=>{
     const sel=getSelection(),m=e.target.closest('mark');
     if(sel.rangeCount&&!sel.isCollapsed&&$('body').contains(sel.getRangeAt(0).commonAncestorContainer)){
@@ -567,7 +459,7 @@ pop.onclick=e=>{
   getSelection().removeAllRanges();curR=null;hidePop();
 };
 function notesUI(f){
-  const q=x=>x.replace(/</g,'&lt;');
+  const q=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   $('nl').innerHTML=S.notes.map(n=>`<div class="ni"><i>${q(n.text.slice(0,90))}</i><textarea data-id="${n.id}" autocomplete="off" spellcheck="false">${q(n.note)}</textarea><a data-d="${n.id}">Delete</a></div>`).join('')||'<p>No notes.</p>';
   if(f){const t=$('nl').querySelector(`textarea[data-id="${f}"]`);t&&t.focus()}
 }
@@ -587,21 +479,22 @@ document.addEventListener('mouseover',e=>{
 });
 
 /* ================= OPTIONS ================= */
-const o=$('opt'),oc=$('optc');
+const op=$('opt'),oc=$('optc');
 function opts(v){
-  o.classList.add('on');
+  op.classList.add('on');
   const cur=document.body.className||'',fs=getComputedStyle(document.documentElement).getPropertyValue('--fs').trim(),ck=c=>c?'✔':'';
   if(!v)oc.innerHTML=`<h3>Options</h3><ul><li data-v="c">Contrast <span>›</span></li><li data-v="t">Text size <span>›</span></li><li data-v="i">Test Instructions <span>›</span></li></ul><button class="btn" data-v="x">Close</button>`;
   if(v==='c')oc.innerHTML=`<h3>Contrast</h3><ul><li data-c="">Black on white <span>${ck(!cur)}</span></li><li data-c="bw">White on black <span>${ck(cur==='bw')}</span></li><li data-c="yb">Yellow on black <span>${ck(cur==='yb')}</span></li></ul><button class="btn" data-v="">Back</button>`;
   if(v==='t')oc.innerHTML=`<h3>Text size</h3><ul><li data-t="15px">Regular <span>${ck(fs==='15px')}</span></li><li data-t="19px">Large <span>${ck(fs==='19px')}</span></li><li data-t="23px">Extra large <span>${ck(fs==='23px')}</span></li></ul><button class="btn" data-v="">Back</button>`;
-  if(v==='i')oc.innerHTML=`<h3>Test Instructions</h3><p>Answer all questions. Move between questions with the numbers at the bottom, and bookmark a question with the flag. Select text to highlight it or add a note.</p><p>You have ${CONFIG.minutes} minutes. Your answers are saved automatically.</p><button class="btn" data-v="">Back</button>`;
+  if(v==='i')oc.innerHTML=`<h3>Test Instructions</h3><p>Answer all 40 questions. Move between questions with the numbers at the bottom, and bookmark a question with the flag. Select text to highlight it or add a note.</p><p>The audio plays once and cannot be paused. You have ${CONFIG.reviewSec/60} minutes after the audio ends to check your answers. Your answers are saved automatically.</p><button class="btn" data-v="">Back</button>`;
 }
 $('optBtn').onclick=()=>opts();
 oc.onclick=e=>{
+  setTimeout(placeFlags,50);
   const t=e.target.closest('[data-v],[data-c],[data-t]');if(!t)return;
   if(t.dataset.c!==undefined){document.body.className=t.dataset.c;opts('c')}
   else if(t.dataset.t){document.documentElement.style.setProperty('--fs',t.dataset.t);opts('t')}
-  else if(t.dataset.v==='x')o.classList.remove('on');
+  else if(t.dataset.v==='x')op.classList.remove('on');
   else opts(t.dataset.v||undefined);
 };
 </script>
